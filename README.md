@@ -1,6 +1,6 @@
 # Release artwork
 
-This repository contains the release artkwork for NixOS, since 25.05 (warbler).
+This repository contains the release artkwork for NixOS, since 26.11 (Zokor).
 If you are looking for previous reelase artwork, please check [the archived nixos-artwork repository](https://github.com/NixOS/nixos-artwork/tree/master/releases).
 
 Official NixOS branding can be found at [the branding repository](https://github.com/NixOS/branding).

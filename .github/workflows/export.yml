@@ -1,0 +1,58 @@
+name: Export
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - releases/**
+      - .github/workflows/export.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: export
+  cancel-in-progress: true
+
+env:
+  WIDTH: 1024
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Render
+        shell: nix shell nixpkgs#librsvg nixpkgs#libwebp --command bash -euo pipefail {0}
+        run: |
+          for svg in releases/*/artwork.svg; do
+            release=$(basename "$(dirname "$svg")")
+            mkdir -p "out/$release"
+            rsvg-convert --width "$WIDTH" --keep-aspect-ratio \
+              "$svg" --output "out/$release/artwork.png"
+            cwebp -quiet -lossless "out/$release/artwork.png" \
+              -o "out/$release/artwork.webp"
+            # The README asks for the attribution to travel with the artwork.
+            cp "releases/$release/attribution.md" "out/$release/"
+          done
+
+      # The exports branch is a single orphan commit, force-pushed on every
+      # run: URLs stay stable and binaries do not pile up in the history.
+      - name: Publish to the exports branch
+        working-directory: out
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --initial-branch exports
+          git add .
+          git \
+            -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet --message "Export $GITHUB_SHA"
+          git push --force \
+            "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY" \
+            exports

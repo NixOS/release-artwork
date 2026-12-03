@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  WIDTH: 1024
+  WIDTH: 512
 
 jobs:
   export:

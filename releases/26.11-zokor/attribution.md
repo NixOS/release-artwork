@@ -7,8 +7,19 @@
 
 ## References
 
-Reference images used for this artwork. Each entry follows the
+The NixOS logo is incorporated in modified form (recolored, outlined,
+partially occluded by the illustration). The other images were used as
+visual references only.
+
+Following is the reference images used for this artwork. Each entry follows the
 title / author / source / license (TASL) form required by the CC licenses.
+
+### NixOS logo
+
+- Title: NixOS logo (snowflake)
+- Author: Tim Cuthbertson (@timbertson), NixOS Foundation
+- Source: https://github.com/NixOS/nixos-artwork/tree/master/logo
+- License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ### Eospalax baileyi (plateau zokor), Wikimedia Commons series
 
